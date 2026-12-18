@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas Flipbook</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px 14px; overflow-x:hidden; color:#284437;
+    font-family:Georgia, "Times New Roman", serif;
+    background:radial-gradient(circle at top,#fffaf0 0,#e7f0e8 48%,#c8ddcf 100%);
+  }
+  .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .flake{position:absolute;top:-12px;color:white;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .wrap{width:min(900px,100%);text-align:center;position:relative;z-index:1}
+  .eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#9b4d48;margin-bottom:12px}
+  h1{font-size:clamp(27px,5vw,43px);font-weight:normal;margin:0 0 8px;color:#9b3f3e}
+  .sub{font:13px Arial,sans-serif;color:#607668;margin:0 0 24px}
+  .book-stage{perspective:1800px;margin:auto;width:min(760px,100%);height:min(510px,66vw);min-height:390px}
+  .book{position:relative;width:100%;height:100%;display:flex;filter:drop-shadow(0 18px 22px #314b3b33)}
+  .page{
+    width:50%;height:100%;position:relative;overflow:hidden;
+    background:#fffdf6;border:1px solid #e6dcc9;
+    display:flex;align-items:center;justify-content:center;padding:clamp(15px,4vw,42px);
+  }
+  .left{border-radius:12px 0 0 12px;background:linear-gradient(90deg,#fffdf7,#fffaf0)}
+  .right{border-radius:0 12px 12px 0;background:linear-gradient(90deg,#fffaf0,#fffdf7)}
+  .page:before{content:"";position:absolute;inset:13px;border:1px solid #d9c8a9;pointer-events:none}
+  .left:after{content:"";position:absolute;right:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#00000010,transparent)}
+  .right:after{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#00000012,transparent)}
+  .page-content{position:relative;z-index:1;max-width:100%;width:100%}
+  .ornament{font-size:clamp(25px,5vw,42px);margin-bottom:10px}
+  h2{font-size:clamp(22px,4vw,34px);font-weight:normal;color:#9b3f3e;margin:8px 0 14px}
+  p{font-size:clamp(13px,2vw,17px);line-height:1.65;margin:8px 0;color:#52675a}
+  .script{font-style:italic;font-size:clamp(22px,4vw,34px);color:#a64b45}
+  .tiny{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9c9a83;margin-top:22px}
+  .tree{font-size:clamp(75px,13vw,120px);line-height:1.1}
+  .photo-box{border:2px dashed #c8b995;border-radius:8px;padding:16px 10px;background:#fbf5e9}
+  .photo-box img{max-width:100%;max-height:130px;display:block;margin:0 auto 8px;object-fit:cover}
+  .photo-box input{max-width:100%;font:11px Arial,sans-serif}
+  .controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+  button{border:0;border-radius:30px;background:#9b3f3e;color:white;padding:11px 22px;font:13px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 10px #713b3422}
+  button:disabled{opacity:.35;cursor:not-allowed}
+  #counter{font:12px Arial,sans-serif;color:#607668;min-width:70px}
+  .hint{font:11px Arial,sans-serif;color:#718579;margin-top:12px}
+  .page-num{position:absolute;bottom:22px;font:10px Arial,sans-serif;color:#b5a98f}
+  .left .page-num{left:30px}.right .page-num{right:30px}
+  @media(max-width:520px){
+    .book-stage{height:440px;min-height:0}
+    .page{padding:20px 13px}
+    .page:before{inset:8px}
+    .controls{gap:8px}
+    button{padding:10px 16px}
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+  <div class="eyebrow">A little book of Christmas cheer</div>
+  <h1>Merry Christmas ✨</h1>
+  <p class="sub">Turn the pages and enjoy a little holiday magic.</p>
+
+  <section class="book-stage" aria-label="Christmas flipbook">
+    <div class="book">
+      <article class="page left" id="leftPage">
+        <div class="page-content">
+          <div class="ornament">🎄 ✨</div>
+          <div class="script">Merry<br>Christmas</div>
+          <p>A season filled with warmth, wonder and little moments that make life sparkle.</p>
+          <div class="tiny">December · A book of joy</div>
+        </div>
+        <span class="page-num">01</span>
+      </article>
+      <article class="page right" id="rightPage">
+        <div class="page-content">
+          <div class="tree">🎄</div>
+          <h2>It's the most wonderful time!</h2>
+          <p>May your days be cozy, your heart be happy, and your home be full of laughter.</p>
+          <div class="tiny">Turn the page →</div>
+        </div>
+        <span class="page-num">02</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button id="prev" type="button" disabled>← Previous</button>
+    <span id="counter">1 / 4</span>
+    <button id="next" type="button">Next →</button>
+  </div>
+  <div class="hint">You can also swipe left or right on the book.</div>
+</main>
+
+<script>
+const pages = [
+  `<div class="ornament">🎄 ✨</div><div class="script">Merry<br>Christmas</div><p>A season filled with warmth, wonder and little moments that make life sparkle.</p><div class="tiny">December · A book of joy</div>`,
+  `<div class="tree">🎄</div><h2>It's the most wonderful time!</h2><p>May your days be cozy, your heart be happy, and your home be full of laughter.</p><div class="tiny">A little Christmas wish</div>`,
+  `<div class="ornament">🎁 🍪 ☕</div><h2>Little things, big magic</h2><p>Warm cookies, twinkling lights, favourite songs, thoughtful gifts and memories made with the people who matter.</p><div class="tiny">Collect the little joys</div>`,
+  `<div class="ornament">📸 💌</div><h2>A Christmas memory</h2><p>Save a favourite moment from this Christmas here.</p><div class="photo-box"><img id="memoryPreview" alt="Your Christmas memory" hidden><label>Choose a photo<br><input type="file" id="photoInput" accept="image/*"></label></div><div class="tiny">Your own little memory page</div>`,
+  `<div class="ornament">⭐ ❤️ ⭐</div><div class="script">With love</div><h2>Happy Holidays!</h2><p>Wishing you peace, kindness, sweet surprises and a new year full of beautiful beginnings.</p><div class="tiny">The end · and a lovely new beginning</div>`
+];
+let index = 0;
+const left = document.getElementById('leftPage');
+const right = document.getElementById('rightPage');
+const counter = document.getElementById('counter');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+function render(){
+  const leftIndex = index * 2;
+  const rightIndex = leftIndex + 1;
+  left.querySelector('.page-content').innerHTML = pages[leftIndex] || `<div class="ornament">❄️</div><h2>The end</h2>`;
+  right.querySelector('.page-content').innerHTML = pages[rightIndex] || `<div class="ornament">❤️</div><h2>Happy Christmas!</h2><p>Thanks for turning the pages.</p>`;
+  left.querySelector('.page-num').textContent = String(leftIndex + 1).padStart(2,'0');
+  right.querySelector('.page-num').textContent = String(rightIndex + 1).padStart(2,'0');
+  counter.textContent = `${index + 1} / ${Math.ceil(pages.length/2)}`;
+  prev.disabled = index === 0;
+  next.disabled = index >= Math.ceil(pages.length/2)-1;
+  const input = document.getElementById('photoInput');
+  if(input) input.addEventListener('change', showPhoto);
+}
+function showPhoto(event){
+  const file = event.target.files && event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const preview = document.getElementById('memoryPreview');
+    if(preview){ preview.src = e.target.result; preview.hidden = false; }
+  };
+  reader.readAsDataURL(file);
+}
+prev.addEventListener('click',()=>{if(index>0){index--;render();}});
+next.addEventListener('click',()=>{if(index<Math.ceil(pages.length/2)-1){index++;render();}});
+let startX = null;
+const stage = document.querySelector('.book-stage');
+stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(startX===null)return;
+  const dx=e.changedTouches[0].clientX-startX;
+  if(dx < -40 && !next.disabled) next.click();
+  if(dx > 40 && !prev.disabled) prev.click();
+  startX=null;
+},{passive:true});
+render();
+
+const snow = document.getElementById('snow');
+for(let i=0;i<34;i++){
+  const f=document.createElement('span');
+  f.className='flake'; f.textContent='❄';
+  f.style.left=Math.random()*100+'%';
+  f.style.fontSize=(8+Math.random()*12)+'px';
+  f.style.animationDuration=(7+Math.random()*12)+'s';
+  f.style.animationDelay=(-Math.random()*15)+'s';
+  snow.appendChild(f);
+}
+</script>
+</body>
+</html>
